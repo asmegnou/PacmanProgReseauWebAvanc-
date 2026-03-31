@@ -1,0 +1,56 @@
+Pour se connecter et jouer avec deux PC : faut faire ca
+
+Pour savoir ta propre IP :
+ip a | grep inet
+faut prendre la partie ou ya scope global dynamic
+
+cote serveur :
+faut cree  un nouveau user par cette commande :
+CREATE USER 'pacman_user'@'%' IDENTIFIED BY 'motdepasse';
+GRANT ALL PRIVILEGES ON Pacman.* TO 'pacman_user'@'%';
+FLUSH PRIVILEGES;
+
+faut autorise la connexion a distince :
+
+sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+```
+Trouve la ligne :
+```
+bind-address = 127.0.0.1
+```
+Remplace par :
+```
+bind-address = 0.0.0.0
+
+
+puis redemarer le serveur :
+sudo systemctl restart mysql
+
+
+changer le fichier config :
+
+jdbc {
+  driver.class = "com.mysql.jdbc.Driver"
+  url = "jdbc:mysql://localhost:3306"
+  dataBaseName = "Pacman"
+  login = "pacman_user" ----> le nom qu' on a cree precedement
+  password = "motdepasse" ----> le mdps qu' on a cree precedement
+}
+
+serveur {
+  pacman {
+    port = 5001  ---> ce port doit etre le meme sur la configuration du client
+  }
+}
+
+
+
+Cote client :
+il doit avoir cette configuration :
+serveur {
+  pacman {
+    url = 172.20.10.10  ---> IP du PC serveur
+    port = 5001
+  }
+}
+

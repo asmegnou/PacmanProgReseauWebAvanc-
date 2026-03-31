@@ -1,0 +1,42 @@
+Connecte toi dans la bdd avec:
+mysql -u root -proot
+
+Si ta oublier ton mdps pour acceder a la bdd
+sudo systemctl stop mysql
+sudo mysqld_safe --skip-grant-tables &
+mysql -u root
+FLUSH PRIVILEGES;
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'root';
+exit;
+sudo systemctl stop mysql
+sudo systemctl start mysql
+mysql -u root -proot
+
+au cas de supprimer la  bdd :
+DROP DATABASE Pacman;
+CREATE DATABASE Pacman;
+USE Pacman;
+SOURCE /home/etud/Bureau/Prog\ Reseau/dataBase-PacMan/sql/init.sql;
+
+et ajoute ca:
+
+CREATE DATABASE IF NOT EXISTS Pacman;
+CREATE USER IF NOT EXISTS 'user'@'localhost' IDENTIFIED BY 'user';
+GRANT ALL PRIVILEGES ON Pacman.* TO 'user'@'localhost';
+FLUSH PRIVILEGES;
+USE Pacman;
+
+
+apres utiliser cette commande :
+USE Pacman;SOURCE /home/etud/Bureau/Prog Reseau/dataBase-PacMan/sql/init.sql;
+
+
+pour confirmer lajout utiliser :
+SELECT * FROM utilisateur;
+ou
+SHOW TABLES;
+
+
+
+pour telecharger tomacat 9 :
+sudo apt install tomcat9 -y

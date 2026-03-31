@@ -1,0 +1,136 @@
+PROTOCOLE Reseau Pacman : 
+
+Transport : TCP/IP avec chiffrement SSL/TLS (TLSv1.2 ou TLSv1.3)
+Encodage : texte UTF8, et un message par ligne 
+Separateur principale : ":"
+Separateur secondaire : ";"
+
+
+CLIENT -----> SERVEUR : 
+
+1- Autentification : 
+	format : "authentification:pseudo;motdepasse"
+
+	Exemple : "autentification:assia;assia"
+	
+	reponse : "choix:" si succes 
+
+2- Choix de partie : 
+	Format : "choix:N"
+
+	Valeur : N=1 pour pacman aleatoire N=2 pour pacman manuel
+
+	Exemple : "choix:2"
+	
+	reponse : "chemin:src/main/resources/layouts/mediumClassic.lay"
+
+3- Commande de jeu : 
+	Format : "commande:init"
+	Actions :
+		"commande:init"            -> initialiser la partie
+		"commande:start"           -> lancer la partie
+		"commande:step"            -> avancer d'un tour
+		"commande:stop"            -> mettre en pause
+		"commande:nb_tour_sec;N"   -> régler la vitesse (N tours/sec)
+		"commande:actualiser;fichier.lay" -> changer de labyrinthe
+		"commande:chat;message"    -> envoyer un message chat
+
+4- Direction du Pacman : 
+	Format : "direction:N"
+
+	Valeur : 1=NORTH, 2=SOUTH, 3=EAST, 4=WEST, 0=STOP
+
+	Exemple : "direction:2"
+	
+	reponse : chaque client controle son pacman indexe par l'id du client
+
+
+
+SERVEUR -----> CLIENT : 
+
+
+1- Demande d'autentification : 
+	format : "authentification:"
+
+2- Demande de choix de partie: 
+	format : "choix:"
+
+3- Chemin de labyrinthe : 
+	format : "chemin:src/main/resources/layouts/mediumClassic.lay"
+
+4- Mise à jour de l'état du jeu (Broadcast) : 
+	format : "update;compteur_tour,N;score,N;nb_tour_max,N;vie_pacman,N;ghostScare,bool;{jsonMaze}"
+
+	Exemple :  "update;compteur_tour,5;score,10;nb_tour_max,1000;vie_pacman,2;ghostScare,false;{...json...}"
+5- CHAT (broadcast à tous) : 
+	format : "chat:pseudo;message"
+
+	Exemple :  "chat:assia;Bonjours !"
+
+
+EXEMPLE DE FLUX DUNE PARTIE (qu'on va vous presenter lors de la seance du TP): 
+
+SERVEUR -> CLIENT : authentification 
+CLIENT -> SERVEUR : repone a lauthentification "authentification:pseudo;motdepasse"
+SERVEUR -> CLIENT : "choix:" 
+CLIENT -> SERVEUR : "choix:2" (manuel)
+SERVEUR -> CLIENT : "chemin:layouts/mediumClassic.lay"
+CLIENT -> SERVEUR : "commande:init"
+CLIENT -> SERVEUR : "commande:start"
+
+
+*********************************BOUCLE DU JEU*********************************
+
+CLIENT -> SERVEUR : "direction:1"
+SERVEUR -> CLIENT : "update;compteur_tour,N;score,N;nb_tour_max,N;vie_pacman,N;ghostScare,bool;{jsonMaze}" (broadcast)
+
+et ca sera pareil pour tous les autres CLIENT ils vont suivre la meme methode et on va deferencie entre chaque client avec son ID qui sera fournit par linscription a la base de donné -> donc le client doit etre deja inserer manuelement avec un terminal sur notre base de donnée ou il peut etre ajouter par la partie WebAvanee et comme ca il peux se connecter pour qu'il puisse jouer avec les autres pacman 
+
+Pour nos teste on a fait sur une labyrinthe qui contient 2 pacman jouer avec deux client distinct 
+
+
+
+Un exemple de ce que le serveur envoie : 
+
+{"size_x":20,"size_y":11,"walls":[[true,true,true,true,true,true,true,true,true,true,true],[true,false,false,false,f
+alse,false,false,false,false,false,true],[true,false,true,true,true,false,true,true,true,false,true],[true,false,tru
+e,false,false,false,false,false,true,false,true],[true,false,false,false,true,false,true,false,false,false,true],[tr
+ue,true,true,false,true,false,true,false,true,true,true],[true,false,false,false,false,false,false,false,false,false
+,true],[true,false,true,false,true,false,true,false,true,false,true],[true,false,true,false,true,false,true,false,tr
+ue,false,true],[true,false,true,false,false,false,true,false,true,false,true],[true,false,true,false,false,false,tru
+e,false,true,false,true],[true,false,true,false,true,false,true,false,true,false,true],[true,false,true,false,true,f
+alse,true,false,true,false,true],[true,false,false,false,false,false,false,false,false,false,true],[true,true,true,f
+alse,true,false,true,false,true,true,true],[true,false,true,false,true,false,true,false,false,false,true],[true,fals
+e,false,false,false,false,false,false,true,false,true],[true,false,true,true,true,true,true,true,true,false,true],[t
+rue,false,false,false,false,false,false,false,false,false,true],[true,true,true,true,true,true,true,true,true,true,t
+rue]],"food":[[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,fal
+se,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,f
+alse,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,f
+alse],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false
+,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,fal
+se,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[f
+alse,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,f
+alse,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false
+,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,fal
+se,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,fal
+se,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,f
+alse,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false]],"capsules":[[fals
+e,false,false,false,false,false,false,false,false,false,false],[false,true,false,false,false,false,false,false,false
+,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,fal
+se,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,f
+alse,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,f
+alse],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false
+,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,fal
+se,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[f
+alse,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,f
+alse,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,false,false,false,false
+,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,false,false],[false,fal
+se,false,false,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,false,false,fal
+se,false],[false,false,false,false,false,false,false,false,false,false,false]],"pacman_start":[{"x":13,"y":1,"dir":0
+},{"x":6,"y":9,"dir":3}],"ghosts_start":[{"x":2,"y":1,"dir":3},{"x":3,"y":4,"dir":0}]}
+
+
+
+
+
+

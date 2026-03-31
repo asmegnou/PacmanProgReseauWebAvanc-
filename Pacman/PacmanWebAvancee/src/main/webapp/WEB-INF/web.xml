@@ -1,0 +1,96 @@
+<!DOCTYPE web-app PUBLIC
+        "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+        "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://java.sun.com/xml/ns/javaee"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+        id="WebApp_ID"
+        version="3.0">
+
+  <!-- package changé en org.example -->
+  <listener>
+    <listener-class>org.example.config.InitialisationDaoFactory</listener-class>
+  </listener>
+
+  <!-- Index -->
+  <servlet>
+    <servlet-name>Index</servlet-name>
+    <servlet-class>org.example.servlets.Index</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Index</servlet-name>
+    <url-pattern>/index</url-pattern>
+  </servlet-mapping>
+
+  <!-- Inscription -->
+  <servlet>
+    <servlet-name>Inscription</servlet-name>
+    <servlet-class>org.example.servlets.Inscription</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Inscription</servlet-name>
+    <url-pattern>/inscription</url-pattern>
+  </servlet-mapping>
+
+  <!-- Modification -->
+  <servlet>
+    <servlet-name>Modification</servlet-name>
+    <servlet-class>org.example.servlets.Modification</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Modification</servlet-name>
+    <url-pattern>/modification</url-pattern>
+  </servlet-mapping>
+
+  <!-- Connexion -->
+  <servlet>
+    <servlet-name>Connexion</servlet-name>
+    <servlet-class>org.example.servlets.Connexion</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Connexion</servlet-name>
+    <url-pattern>/connexion</url-pattern>
+  </servlet-mapping>
+
+  <!-- Accueil -->
+  <servlet>
+    <servlet-name>Accueil</servlet-name>
+    <servlet-class>org.example.servlets.Accueil</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Accueil</servlet-name>
+    <url-pattern>/accueil</url-pattern>
+  </servlet-mapping>
+
+  <!-- Deconnexion -->
+  <servlet>
+    <servlet-name>Deconnexion</servlet-name>
+    <servlet-class>org.example.servlets.Deconnexion</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Deconnexion</servlet-name>
+    <url-pattern>/deconnexion</url-pattern>
+  </servlet-mapping>
+
+  <!-- Supprimer -->
+  <servlet>
+    <servlet-name>Supprimer</servlet-name>
+    <servlet-class>org.example.servlets.Supprimer</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Supprimer</servlet-name>
+    <url-pattern>/supprimer</url-pattern>
+  </servlet-mapping>
+
+  <!-- taglibs automatiquement inclus dans toutes les JSP -->
+  <jsp-config>
+    <jsp-property-group>
+      <url-pattern>*.jsp</url-pattern>
+      <include-prelude>/WEB-INF/taglibs.jsp</include-prelude>
+    </jsp-property-group>
+  </jsp-config>
+
+  <display-name>PacmanWebAvancee</display-name>
+</web-app>
